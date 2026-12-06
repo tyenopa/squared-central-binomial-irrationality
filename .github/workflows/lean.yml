@@ -1,0 +1,44 @@
+name: Lean build and strict axiom audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: CentralBinomialLean_github_release_20261206
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: CentralBinomialLean_github_release_20261206
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+      - name: Fetch pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: |
+          set -o pipefail
+          mkdir -p reports/ci
+          lake build 2>&1 | tee reports/ci/build-ci.log
+      - name: Audit scanner tests
+        run: python3 -m unittest discover -s tests
+      - name: Strict axiom and placeholder audit (M4)
+        run: python3 scripts/audit.py --strict --output-dir reports/ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-build-audit
+          path: CentralBinomialLean_github_release_20261206/reports/ci/
