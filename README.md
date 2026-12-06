@@ -13,7 +13,7 @@ theorem irrational_sum_inv_centralBinom_sq :
     Irrational (∑' m : ℕ, ((Nat.centralBinom m : ℝ) ^ 2)⁻¹) := by
 ```
 
-Mathlib defines `Nat.centralBinom m` as $\binom{2m}{m}$ (`Nat.centralBinom_eq_two_mul_choose`), and `CentralBinomial.target_summable` (`CentralBinomialLean/Remainder.lean`) proves convergence over $m \ge 0$, so the `tsum` agrees with the ordinary infinite series $\sum_{m=0}^{\infty} \binom{2m}{m}^{-2}$.
+Mathlib defines `Nat.centralBinom m` as $\binom{2m}{m}$ (`Nat.centralBinom_eq_two_mul_choose`), and `CentralBinomial.target_summable` ([`Remainder.lean`](CentralBinomialLean_github_release_20261206/CentralBinomialLean/Remainder.lean)) proves convergence over $m \ge 0$, so the `tsum` agrees with the ordinary infinite series $\sum_{m=0}^{\infty} \binom{2m}{m}^{-2}$.
 
 ## Pinned environment and verification summary
 
@@ -22,13 +22,24 @@ Mathlib defines `Nat.centralBinom m` as $\binom{2m}{m}$ (`Nat.centralBinom_eq_tw
 - **Strict audit (`scripts/audit.py --strict`)**: `263` project declarations audited, `0` `sorry` placeholders, `0` forbidden tokens (`native_decide`, `admit`, custom `axiom`), permitted axioms only (`propext`, `Classical.choice`, `Quot.sound`)
 - **Independent external-kernel recheck**: exported with `leanexport` 3.1.0 (bundled with Lean 4.36.0; the NDJSON header records exporter name `lean4export` and format version `3.1.0`) and rechecked with `nanoda_bin` 0.4.17 (from the macOS AArch64 toolchain archive of the [Lean v4.36.0 release](https://github.com/leanprover/lean4/releases/tag/v4.36.0); upstream: <https://github.com/coproduct-opensource/nanoda>) across `47,314` declarations with exit code `0` and only the three standard axioms permitted.
 
-## Reproduce from an empty directory
+## Download and verify the release
+
+Download the paper and the verification archive, `CentralBinomialLean_github_release_20261206.zip`, from the [Releases page](https://github.com/tyenopa/squared-central-binomial-irrationality/releases). In the download directory, verify the ZIP before extracting it:
+
+```sh
+shasum -a 256 CentralBinomialLean_github_release_20261206.zip
+```
+
+The expected ZIP SHA-256 is `76f60f9ccb57a336995952b66737442d04e27ad54fe46b7be7d2aa16cba3129c`, also listed in `SHA256SUMS.txt`.
+
+## Reproduce the verification
 
 ### 1. Build and strict axiom audit
 
-With Elan on `PATH` (selecting the pinned toolchain in `lean-toolchain`):
+With Elan on `PATH`, start at the root of a repository checkout and run the commands below. If you extracted the release ZIP, open a terminal in the directory containing its `lean-toolchain` file and skip the first `cd` command. Run the external-kernel recheck from the same project directory.
 
 ```sh
+cd CentralBinomialLean_github_release_20261206
 cat lean-toolchain
 lean --version
 lake exe cache get
@@ -77,10 +88,10 @@ Exit code `0`. Reference export digest: `f743c9a135191dcd90082d822a4ea868669e98a
 
 The formal proof follows the elementary Chebyshev denominator bound (the remark following Proposition 5 in the companion manuscript) and the real-integral route for the archimedean height bound (Lemma 6). The prime number theorem proof of Proposition 5, the ${}_3F_2$ hypergeometric representation of $S$, the related-work comparison in Section 4, expository remarks, and the appendix's finite numerical checks are outside the scope of the formal verification.
 
-## Verification records in this archive
+## Verification records
 
-- `reports/m4-public/`: newly executed `lake build`, unit tests, and `scripts/audit.py --strict` outputs generated directly on this public release tree.
-- `reports/m4-confirmed/`: confirmed M4 independent verification records, including `audit.json`, `axioms.log`, exit codes, `leanexport.log`, `nanoda-provenance.log`, `nanoda-config.json`, `nanoda.log`, and `recheck_m4.log`.
+- [`reports/m4-public/`](CentralBinomialLean_github_release_20261206/reports/m4-public/): newly executed `lake build`, unit tests, and `scripts/audit.py --strict` outputs generated directly on this public release tree.
+- [`reports/m4-confirmed/`](CentralBinomialLean_github_release_20261206/reports/m4-confirmed/): confirmed M4 independent verification records, including `audit.json`, `axioms.log`, exit codes, `leanexport.log`, `nanoda-provenance.log`, `nanoda-config.json`, `nanoda.log`, and `recheck_m4.log`.
 
 ## Statement on AI involvement and review status
 
@@ -94,3 +105,7 @@ AI systems conducted the research, wrote the companion manuscript, and carried o
 ## Repository URL
 
 Public repository URL: https://github.com/tyenopa/squared-central-binomial-irrationality
+
+## License
+
+The original Lean code and verification scripts in `CentralBinomialLean_github_release_20261206/` are licensed under the [Apache License, Version 2.0](LICENSE). The companion manuscript (PDF and TeX) is licensed under [Creative Commons Attribution 4.0 International](LICENSE-paper.md). These notices also apply to copies in the release assets, to the extent the project maintainer can license the material. Third-party material remains subject to its own terms.
