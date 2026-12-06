@@ -93,4 +93,4 @@ AI systems conducted the research, wrote the companion manuscript, and carried o
 
 ## Repository URL
 
-Public repository URL: pending confirmation (TBD).
+Public repository URL: https://github.com/tyenopa/squared-central-binomial-irrationality
