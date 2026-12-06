@@ -2,11 +2,11 @@
 
 Formal proof in Lean 4 of the irrationality of the sum of the squares of the reciprocals of the central binomial coefficients.
 
-For Japanese documentation, see [`README_ja.md`](README_ja.md).
+For Japanese documentation, see [`CentralBinomialLean_github_release_20261206/README_ja.md`](CentralBinomialLean_github_release_20261206/README_ja.md).
 
 ## Main theorem
 
-The main statement in [`CentralBinomialLean/Main.lean`](CentralBinomialLean/Main.lean) is:
+The main statement in [`CentralBinomialLean_github_release_20261206/CentralBinomialLean/Main.lean`](CentralBinomialLean_github_release_20261206/CentralBinomialLean/Main.lean) is:
 
 ```lean
 theorem irrational_sum_inv_centralBinom_sq :
