@@ -1,0 +1,10 @@
+checker: nanoda_bin 0.4.17
+platform: macOS AArch64 (arm64-apple-darwin24.6.0)
+source_distribution: Lean v4.36.0 release macOS AArch64 toolchain archive (https://github.com/leanprover/lean4/releases/tag/v4.36.0)
+upstream_repository: https://github.com/coproduct-opensource/nanoda
+binary_sha256: 85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c
+permitted_axioms: propext, Classical.choice, Quot.sound
+unpermitted_axiom_hard_error: true
+unsafe_permit_all_axioms: false
+checked_declarations: 47314
+exit_code: 0

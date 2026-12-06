@@ -1,0 +1,13 @@
+theorem irrational_sum_inv_centralBinom_sq :
+  Irrational
+    (tsum (fun (m : Nat) => Inv.inv (HPow.hPow (Nat.cast (Nat.centralBinom m)) (OfNat.ofNat 2)))
+      (SummationFilter.unconditional Nat)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 47314 declarations with no errors

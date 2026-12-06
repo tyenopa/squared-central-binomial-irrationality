@@ -1,0 +1,7 @@
+{
+  "main_sha256": "8d600a1993a0451eb0d4f581aab10da6e1d187730bf0ab5bf6244aa4d5f4378b",
+  "v3_tex_sha256": "7d8e8ffe4f0141f9f1d043025b869488de783fbd43bd6d90e87b34ba2bad4137",
+  "v3_pdf_sha256": "fb3158f0c7e7a57abe25ac514111a6b0ad55ad770be821b8de36fc8045793e5a",
+  "approval": "Claude M0 and v3 approved; user reports Gemini review passed. No independent tool receipt is claimed.",
+  "main_statement_sha256": "ca6ab68b1a65c6251662002b50ca2fd8c5f04b7ed414e6375ea7145c8de7da42"
+}

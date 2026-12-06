@@ -1,0 +1,1325 @@
+{
+  "mode": "M4 strict",
+  "source_only": false,
+  "source_files": 20,
+  "sorry_count": 0,
+  "sorry_by_file": {},
+  "declaration_inventory": [],
+  "main_sha256": "a9342d807551d61af0aaa36a0e90154551f98592c9e655d30c7640eeb283ad32",
+  "main_unchanged_from_M0": false,
+  "main_statement_sha256": "ca6ab68b1a65c6251662002b50ca2fd8c5f04b7ed414e6375ea7145c8de7da42",
+  "axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declaration_axioms": {
+    "CentralBinomial.two_denominator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.denominator_log_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.integral_linear_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_layer_floor_parity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_factorial_layers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.risingQ_half_factorials": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.risingQ_three_half_factorials": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_layer_double": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_val_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_val_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_val_risingQ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_layer_rising": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_dClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_coeff_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_val_t": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_val_a_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_common_denominator_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.small_odd_denominator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.large_prime_denominator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_factorial_of_lt_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_val_risingQ_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.denominator_prime_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.denominator_of_rat_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.common_denominator_of_rat_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.valuation_eval_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.W_scaled_valuation_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.common_denominator_of_evaluations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.B_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Cpoly_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.A_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.evalReal_rat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.integer_multiple_of_den_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.P_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.N_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.risingQ_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.int_floor_div_natCast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weight_eq_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weight_periodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weight_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weight_eq_one_of_one_to_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weight_eq_one_of_seven_to_nine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.card_multiples_Ioc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_factorial_eq_sum_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_factorial_eq_sum_vonMangoldt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.nat_floor_div_eq_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.factorialLog_div_eq_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.E_eq_sum_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.psi_recurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_factorial_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.factorialLog_approx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.E_asymptotic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_le_two_sqrt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.psi_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.prime_dvd_centralBinom_of_odd_div": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.odd_band_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.denominator_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.exponent_integer_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_cert_helper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.eta_negative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.risingQ_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_succ_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_shift_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.centralTerm_eq_a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.centralTerm_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.interpolation_exists_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.interpolation_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.D_eval_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_shift_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.interpolation_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.remainder_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.N_eval_eq_zero_of_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.remainder_coeff_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.summable_a_weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasSum_shift_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.remainder_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.t_abs_lt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.centralTerm_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.H_relation_at_t": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.elimination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.t": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.risingQ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.targetSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.H": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.thetaH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.D": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.P": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.N": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.V": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.repPoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.interp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.b": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.c": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.B": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Cpoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.A": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.betaPoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.beta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.alpha": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.gamma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.evalReal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.R": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.M": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.W": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.g": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.U": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Vstar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.L": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.e": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Xapprox": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.digitSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.oddBand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.factorialLog": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.E": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.chebA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.cstar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.f": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.bq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.bstar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phistar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.rho": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.eta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Phi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Kij": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.lineA": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.uInf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.vInf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Jreal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.partialBeta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.coeff_finite_powers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.formalR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.formalR_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.formalR_coeff_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.formalR_mul_coeff_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasDerivAt_f16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.deriv_f16_antitone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.f_continuousOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.b16_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.integrable_and_integral_simple_pole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.integrable_and_integral_double_pole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.re_inv_add_I_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.re_inv_add_I_mul_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.eval2_finset_prod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.eval2_finset_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.isCoprime_X_sub_C_sq_prod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.partial_fraction_sq_prod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.partial_fraction_real_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.coeff_X_mul_ite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.monic_prod_linear_sub_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.monic_prod_sq_sub_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.QL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.QR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Lnum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Rnum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.N_split_LR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.PL_deg_and_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.total_num_deg_and_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.partialBeta_at_n": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.partial_beta_real_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.prod_taylor_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.inv_one_add_taylor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Jreal_tail_pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.integral_inv_sq_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.real_integral_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phiV": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Gpot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.arctan_subadd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasDerivAt_phiV_v": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phiV_continuous_at_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Gpot_le_f": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasDerivAt_phiV_t": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phiV_neg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.cell_mvt_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.cell_diff_far_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.cell_diff_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phiV_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.n_mul_Gpot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phiV_telescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.harmonic_Icc_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.cell_err_sum_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_norm_lineA_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Kij0_norm_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Kij0_log_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Kij0_norm_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.f_ge_two_log_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.partialBeta_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.abel_summation_beta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.beta_height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.V_eval_pivot_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.V_pivot_square_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.eval_derivative_zero_of_square_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.V_earlier_pivot_vanish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.repPoly_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.V_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.repPoly_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.repLinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.repBounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.repBounded_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.interpolation_exists_unique_proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "irrational_sum_inv_centralBinom_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.finite_difference_weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.minor_orthogonality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.minor_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.minor_weight_annihilates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.minor_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.W_truncation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.W_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.W_scaled_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.U_Vstar_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.V_half_pivot_vanish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.D_half_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.N_half_jets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.minor_normalized_at_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.risingQ_three_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.P_half_eval_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.minor_closed_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.D_eval_factorials": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dClosed_weight_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.weights_eq_of_annihilate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_of_odd_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_risingQ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_factorial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_t": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_g": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.val_two_dClosed_scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.digitSum_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.digitSum_le_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.digitSum_two_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.digitSum_two_pow_add_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dyadic_M_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dyadic_W_valuation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Xapprox_valuation_of_M_W": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dyadic_valuations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dyadic_distinct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.dyadic_zero_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.entF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.log_le_entF_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.entF_sub_le_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.sum_Icc_log_le_entF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.entF_le_sum_range_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.pointwise_remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasDerivAt_Phi16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.deriv_Phi16_antitone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.phi_tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.a_pos_and_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasSum_rho_shifted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.sum_range_arith_geom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.hasSum_arith_geom_rho": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.explicit_remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.integer_forms_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.two_pow_le_centralBinom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.target_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.sum_valuation_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.sum_valuation_unique_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CentralBinomial.Coeffs": [],
+    "CentralBinomial.ell": []
+  },
+  "sorry_dependent_declarations": [],
+  "axiom_query_exit_code": 0,
+  "errors": []
+}

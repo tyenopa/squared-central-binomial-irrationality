@@ -1,0 +1,12 @@
+command: lake env leanexport CentralBinomialLean.Main -- irrational_sum_inv_centralBinom_sq
+tool_command: leanexport 3.1.0 (bundled with Lean 4.36.0)
+ndjson_header_exporter_name: lean4export
+ndjson_header_exporter_version: 3.1.0
+ndjson_header_format_version: 3.1.0
+lean_version: 4.36.0
+lean_commit: 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+exit_code: 0
+output_file: reports/m4/main.export.ndjson (excluded from public archive due to 314 MB size)
+output_lines: 5854447
+output_bytes: 314433704
+output_sha256: f743c9a135191dcd90082d822a4ea868669e98a7ec0e7117667bc9bd298095a6
