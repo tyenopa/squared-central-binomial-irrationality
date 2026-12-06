@@ -1,0 +1,9 @@
+.lake/
+.lean-runtime/
+*.olean
+*.ilean
+*.ndjson
+reports/m4/main.export.ndjson
+__pycache__/
+*.pyc
+.DS_Store
