@@ -1,0 +1,705 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array,longtable,listings}
+\lstdefinestyle{verificationcode}{
+  basicstyle=\footnotesize\ttfamily,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,xleftmargin=0.5em}
+\lstdefinestyle{leanunicode}{literate=
+  {∑}{{\ensuremath{\sum}}}1 {ℕ}{{\ensuremath{\mathbb N}}}1
+  {ℝ}{{\ensuremath{\mathbb R}}}1 {⁻¹}{{\ensuremath{{}^{-1}}}}2}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The irrationality of the sum of the squares of the reciprocals of the central binomial coefficients},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vp}{v_p}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tht}{\vartheta}
+\title[The irrationality of an inverse binomial square sum]{The irrationality of the sum of the squares of the reciprocals of the central binomial coefficients}
+\author{}
+\date{December 6, 2026 --- GitHub release version 4.1}
+\subjclass[2020]{Primary 11J72; Secondary 33C20, 41A21}
+\keywords{Irrationality, central binomial coefficients, Hermite--Pad\'e approximation, hypergeometric functions, $2$-adic valuation}
+\begin{document}
+\begin{abstract}
+We prove that the series $\sum_{m\ge0}\binom{2m}{m}^{-2}$ is irrational.
+Two type I Hermite--Pad\'e remainders are combined to eliminate an auxiliary hypergeometric value. The resulting type II denominator has a closed factorial formula. Its prime-by-prime valuation, including a cancellation of powers of two at the evaluation point, gives a sufficiently small common denominator. A separate valuation argument along powers of two guarantees non-vanishing, without a sign asymptotic. The real size of the integer linear forms tends to zero exponentially along this subsequence.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The classical reciprocal central binomial sum, of the type studied by D. H. Lehmer \cite{Lehmer}, is elementary:
+\[
+ \sum_{m\ge0}\binom{2m}{m}^{-1}=\frac43+\frac{2\pi}{9\sqrt3}.
+\]
+Indeed, the beta integral $\binom{2m}{m}^{-1}=(2m+1)\int_0^1[x(1-x)]^m\,dx$ gives the integral of $(1+x(1-x))/(1-x(1-x))^2$ over $[0,1]$, which evaluates to the stated expression by completing the square. In contrast, the square of the reciprocal in each summand gives a different special value. We prove the following result.
+\begin{theorem}\label{thm:main}
+The number
+\[
+ S=\sum_{m=0}^{\infty}\frac1{\binom{2m}{m}^2}
+ = {}_3F_2\left(\begin{matrix}1,1,1\\ \tfrac12,\tfrac12\end{matrix};\frac1{16}\right)
+\]
+is irrational.
+\end{theorem}
+The equality follows from the coefficient ratio. The series is also a specialization of the inverse-binomial family studied by Simsek \cite{Simsek}, since $\binom{-1/2}{m}=(-1)^m4^{-m}\binom{2m}{m}$. The hypergeometric series is a $G$-function: its rational coefficients have at most exponential growth and at most exponential common denominators (the latter follows from the prime valuations of central binomial coefficients), and it satisfies a linear differential equation over $\Q(z)$. The setting is reminiscent of irrationality questions for the dilogarithm $\operatorname{Li}_2(z)=z\,{}_3F_2(1,1,1;2,2;z)$, but the lower parameters here are different.
+
+Hermite--Pad\'e approximants of generalized hypergeometric functions have been studied by Nesterenko \cite{Nesterenko} and by David, Hirata-Kohno and Kawashima \cite{DHK22,DHK26}. In fact, the denominator and numerator used below are a specialization of the type II construction in \cite[Proposition 3.6]{DHK22} and \cite[Proposition 3.9]{DHK26}; this is shown explicitly in Section~\ref{sec:dhk}. We do not claim novelty for the approximating polynomials themselves. The contribution of the present argument is the combination of a precise denominator estimate for this specialization, an archimedean estimate sufficient at $z=1/16$, and a non-vanishing argument using distinct $2$-adic valuations. To the best of our knowledge no earlier proof of this particular irrationality has been identified; this statement is subject to further bibliographic verification.
+
+All logarithms are natural. For a prime $p$, $v_p$ denotes the valuation on $\Q$, normalized by $v_p(p)=1$, with $v_p(0)=+\infty$. For a rational number $c$, $\den(c)$ is its positive reduced denominator, with $\den(0)=1$. For a formal power series $f$, $[f]_{\le d}$ denotes truncation at degree $d$. The rising factorial is $(a)_k=\prod_{j=0}^{k-1}(a+j)$; empty products equal one. We use $0\log 0=0$.
+
+\section{Construction of the linear forms}\label{sec:construction}
+Set $t=1/16$, $\theta=z\,d/dz$, and
+\begin{gather*}
+ a_m=\left(\frac{m!}{(3/2)_m}\right)^2,\qquad
+ H(z)=\sum_{m\ge0}a_mz^m,\\
+ F(z)={}_3F_2(1,1,1;1/2,1/2;z).
+\end{gather*}
+The ratio $a_{m+1}/a_m=(m+1)^2/(m+3/2)^2$ gives
+\begin{align*}
+ ((\theta+1/2)^2-z(\theta+1)^2)H&=1/4,\\
+ F&=(2\theta+1)^2H,\\
+ (1-z)F&=1+z(4\theta+3)H.
+\end{align*}
+In particular, $S=F(t)$ and $(\theta H)(t)=-4-3H(t)/4+15S/4$.
+
+Fix $n\ge1$ and put
+\begin{align*}
+ D_n(X)&=\prod_{k=0}^{n-1}(X-k)^2,& P_n(X)&=\prod_{k=n+1}^{3n}(X-k),\\
+ N_0(X)&=P_n(X),& N_1(X)&=(X-3n-1)P_n(X),\\
+ V_j(X)&=\prod_{k=0}^{j-1}(X+1/2-k)^2\prod_{k=j}^{n-1}(X-k)^2
+ &&(0\le j\le n).
+\end{align*}
+Every polynomial $N\in\Q[X]$ of degree at most $2n+1$ has a unique representation
+\begin{equation}\label{eq:interp}
+ N(X)=\sum_{j=0}^{n}\bigl(b_j+(X-j)c_j\bigr)V_j(X).
+\end{equation}
+In fact, determine the coefficients successively for $j=n,n-1,\ldots,1$ by matching the value and first derivative of the residual polynomial at $X=j-1$. The factor $V_j(j-1)$ is nonzero, whereas $V_k$ for $k<j$ has a double zero there. The final residual is divisible by $D_n=V_0$, and the quotient has degree at most one. This also proves uniqueness.
+
+Apply \eqref{eq:interp} to $N_i$ for $i=0,1$, writing the coefficients as $b_{ij},c_{ij}$. Define
+\[
+ B_i(z)=\sum_{j=0}^n b_{ij}z^j,\quad C_i(z)=\sum_{j=0}^n c_{ij}z^j,
+ \quad A_i(z)=-[B_iH+C_i\theta H]_{\le n}.
+\]
+As $a_{m-j}/a_m=V_j(m)/D_n(m)$ for $m>n$, the remainders are
+\begin{equation}\label{eq:R}
+ R_i(z):=A_i(z)+B_i(z)H(z)+C_i(z)\theta H(z)
+ =\sum_{m>n}a_m\frac{N_i(m)}{D_n(m)}z^m.
+\end{equation}
+The orders at zero are $3n+1$ and $3n+2$ respectively. The two series are positive for $0<z<1$, because all nonzero summands are positive.
+
+Set $\beta_i(z)=B_i(z)-3C_i(z)/4$ and write $\beta_i=\beta_i(t)$. Let
+\[
+ \alpha_i=A_i(t)-4C_i(t),\quad \gamma_i=15C_i(t)/4.
+\]
+Then $R_i(t)=\alpha_i+\beta_iH(t)+\gamma_i S$. Define the linear form and its rational coefficients by
+\begin{equation}\label{eq:L}
+ \begin{split}
+ L_n&=\beta_1R_0(t)-\beta_0R_1(t)=U_n+V_n^* S,\\
+ U_n&=\beta_1\alpha_0-\beta_0\alpha_1,
+ \qquad V_n^*=\beta_1\gamma_0-\beta_0\gamma_1.
+ \end{split}
+\end{equation}
+The superscript distinguishes the rational coefficient $V_n^*$ from the interpolation polynomials $V_j(X)$. We also set $e_n=\lcm(\den U_n,\den V_n^*)$, so that $e_nL_n\in\Z+\Z S$.
+
+\section{A closed formula for the denominator}\label{sec:minor}
+Define the degree-at-most-$2n$ polynomials
+\begin{equation}\label{eq:MW}
+ M_n=B_1C_0-B_0C_1=\sum_{j=0}^{2n}d_jz^j,\qquad
+ W_n=\beta_1(z)A_0-\beta_0(z)A_1.
+\end{equation}
+\begin{proposition}\label{thm:minor}
+For every $n\ge1$ and $0\le j\le2n$,
+\begin{equation}\label{eq:d}
+ d_j=-(-1)^j\binom{2n}{j}
+ \left(\frac{(2n)!}{(2n+1-j)!}\frac{(3/2)_{3n-j}}{(1/2)_n^3}\right)^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The combinations $C_0R_1-C_1R_0$ and $B_1R_0-B_0R_1$ have order at least $3n+1$. Modulo polynomials of degree at most $2n$, they equal $M_nH$ and $M_n\theta H$ respectively. Coefficient comparison for $2n+1\le m\le3n$ yields
+\begin{equation}\label{eq:orthog}
+ \sum_{j=0}^{2n}d_j a_{m-j}=0,\qquad \sum_{j=0}^{2n}j d_j a_{m-j}=0.
+\end{equation}
+Put
+\begin{align*}
+ T(X)&=\prod_{r=2n+2}^{3n}(r-X)^2,\\
+ E_m(X)&=\prod_{r=2n+2}^{m}(r-X)^2
+          \prod_{r=m+1}^{3n}(r+1/2-X)^2.
+\end{align*}
+We have $a_{m-j}/a_{3n-j}=E_m(j)/T(j)$ and $T(j)\ne0$ for $0\le j\le2n$. Hence the weights $w_j=d_j a_{3n-j}/T(j)$ annihilate both $E_m$ and $XE_m$ under the functional $Q\mapsto\sum_j w_jQ(j)$.
+
+The $2n$ polynomials $E_m,XE_m$ form a basis of the space of polynomials of degree at most $2n-1$. To see this, suppose $\sum_m(u_m+v_m X)E_m(X)=0$. Evaluating the value and derivative at $X=2n+2$ isolates the $m=2n+1$ term, since its $E_m$ is nonzero there and all later terms have a double zero. Successively use the next integer points to eliminate each term through $m=3n-1$; the final term must vanish identically. For $n=1$, the two polynomials are $1,X$, and the claim holds as well.
+
+Consequently the weights annihilate every polynomial of degree less than $2n$. The Vandermonde rank and the finite-difference identity give $w_j=\kappa(-1)^j\binom{2n}{j}$ for a rational constant $\kappa$. Thus
+\[
+ d_j=\kappa(-1)^j\binom{2n}{j}
+       \left(\frac{(3/2)_{3n-j}}{(2n+1-j)!}\right)^2.
+\]
+For the normalization, divide \eqref{eq:interp} by $D_n$ and let $f_i=N_i/D_n$. At $X=-1/2$, every term with $j\ge1$ has a double zero. Therefore $c_{i0}=f_i'(-1/2)$ and $b_{i0}=f_i(-1/2)+c_{i0}/2$. As $f_1=(X-3n-1)f_0$, we obtain
+\[
+ d_0=-f_0(-1/2)^2=-\left(\frac{(3/2)_{3n}}{(3/2)_n(1/2)_n^2}\right)^2.
+\]
+Using $(3/2)_n=(2n+1)(1/2)_n$ gives $\kappa=-((2n)!/(1/2)_n^3)^2$, proving \eqref{eq:d}.
+\end{proof}
+
+\begin{lemma}\label{lem:truncate}
+With $G(z)=(\theta+3/4)H(z)$ one has
+\begin{equation}\label{eq:truncate}
+ W_n=-[M_nG]_{\le2n},\qquad U_n=W_n(t)-4M_n(t),\qquad V_n^*=15M_n(t)/4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The polynomial-coefficient identity\[W_n+M_nG=\beta_1(z)R_0(z)-\beta_0(z)R_1(z)\]has order at least $3n+1$. Since $\deg W_n\le2n$, truncation gives the first formula; the other two follow from \eqref{eq:L}.
+\end{proof}
+
+\section{Relation to the known type II construction}\label{sec:dhk}
+For clarity, the correspondence with \cite[Proposition 3.6]{DHK22} and \cite[Proposition 3.9]{DHK26} is recorded here. This section is not needed for the proof of Theorem~\ref{thm:main}.
+\begin{proposition}\label{prop:dhk}
+Write $\widehat c_k=a_{k+1}/a_1$, where $a_1=4/9$, and define $\mathcal T_{\widehat c}(X^k)=X^k/\widehat c_k$ by linearity. For the recurrence polynomials $\mathcal A(X)=(X+2)^2$ and $\mathcal B(X)=(X+3/2)^2$, let
+\[
+ \mathcal P_{0,n}(X)=\frac{1}{((n-1)!)^2}\mathcal T_{\widehat c}
+       \left(\prod_{h=1}^{n-1}\mathcal B(\theta_X+h)(X-1)^{2n}\right),
+ \quad \theta_X=X\frac{d}{dX}.
+\]
+This is the type II denominator of the cited construction with one point $\alpha=1$, two functions, and index $\ell=0$. Let $\varphi(Y^k)=(k+7/4)\widehat c_k$ and define
+\[
+ \mathcal Q_{0,n}^{(7/4)}(X)=\varphi\left(\frac{\mathcal P_{0,n}(X)-\mathcal P_{0,n}(Y)}{X-Y}\right),
+\]
+where the functional acts in the variable $Y$. Set
+\[\mathcal C_n=\frac{((2n)!)^2((n-1)!)^2}{a_1(1/2)_n^6}.\]
+Then
+\begin{align}
+ X^{2n}M_n(1/X)&=-\mathcal C_n\mathcal P_{0,n}(X),\label{eq:dhkM}\\
+ X^{2n}W_n(1/X)&=\mathcal C_n\left(\frac34\mathcal P_{0,n}(X)+a_1\mathcal Q_{0,n}^{(7/4)}(X)\right).\label{eq:dhkW}
+\end{align}
+\end{proposition}
+\begin{proof}
+The normalized sequence satisfies $\widehat c_0=1$ and $\widehat c_{k+1}/\widehat c_k=\mathcal A(k)/\mathcal B(k+1)$. The coefficient of $X^k$ in $\mathcal P_{0,n}$ is
+\[
+ (-1)^k\binom{2n}{k}\frac{a_1}{((n-1)!)^2}
+ \left(\frac{(3/2)_{n+k}}{(k+1)!}\right)^2,
+\]
+by the definition of $\mathcal T_{\widehat c}$ and $(3/2)_{k+1}(k+5/2)_{n-1}=(3/2)_{k+n}$. Compare with \eqref{eq:d} at $j=2n-k$ to get \eqref{eq:dhkM}.
+For $f_{7/4}(z)=\sum_{k\ge0}(k+7/4)\widehat c_k z^{k+1}$, we have $G=3/4+a_1f_{7/4}$. The polynomial part of $\mathcal P_{0,n}(X)f_{7/4}(1/X)$ is $\mathcal Q_{0,n}^{(7/4)}(X)$ by expanding the divided difference on each monomial. This functional is in the span of the two functionals of the cited construction (their coefficient weights are a basis of the polynomials in $k$ of degree at most one). Reversing the truncation in \eqref{eq:truncate} and applying \eqref{eq:dhkM} proves \eqref{eq:dhkW}.
+\end{proof}
+
+For comparison, the sufficient condition $V_{v_0}>0$ in \cite[Theorem 6.1]{DHK22}, at the real place with $r=2$, $m=1$, $\alpha=1$, $\beta=16$, fails for this direct substitution. Even on dropping the nonnegative arithmetic costs, its displayed expression gives
+\[
+ V_{v_0}\le\log16-\{2\log2+2(\log3+2\log(3/2))\}
+ =\log(64/729)<0.
+\]
+This observation is restricted to the stated substitution and is not a claim that no other existing theorem or transformation could imply Theorem~\ref{thm:main}.
+
+\section{Arithmetic estimates}\label{sec:arith}
+\subsection{Odd primes}
+Let $p$ be odd and write $d=p^k$, $\epsilon_d=\lfloor2n/d\rfloor\bmod 2$. Denote the quantity in parentheses in \eqref{eq:d} by $G_j$ (a rational number, distinct from the function $G(z)$). Since powers of two are units at $p$, the contribution of multiples of $d$ to $v_p(G_j)$ is exactly
+\begin{multline*}
+ \left\lfloor\frac{2n}{d}\right\rfloor-\left\lfloor\frac{2n+1-j}{d}\right\rfloor
+ +\left\lfloor\frac{3n-j+(d+1)/2}{d}\right\rfloor\\
+ -3\left\lfloor\frac{n+(d-1)/2}{d}\right\rfloor.
+\end{multline*}
+Indeed the half-integer products are counted by the odd numerators divisible by $d$, and the factorials by Legendre's formula. The two arguments $3n-j+(d+1)/2$ and $2n+1-j$ differ by $n+(d-1)/2$. The floor inequality $\lfloor(u+v)/d\rfloor\ge\lfloor u/d\rfloor+\lfloor v/d\rfloor$ makes the displayed expression at least
+\[
+ \left\lfloor\frac{2n}{d}\right\rfloor-2\left\lfloor\frac{n+(d-1)/2}{d}\right\rfloor=-\epsilon_d.
+\]
+The equality follows on writing $n=ad+b$ with $0\le b<d$ and distinguishing $2b<d$ and $2b>d$. The binomial factor of \eqref{eq:d} is integral; thus
+\begin{equation}\label{eq:oddM}
+ v_p(d_j)\ge-2\sum_{k\ge1}\epsilon_{p^k}.
+\end{equation}
+For the coefficients of $H$ we have
+\begin{equation}\label{eq:ap}
+ -\frac12 v_p(a_m)=\sum_{k\ge1}
+ \left(\left\lfloor\frac{2m+1}{p^k}\right\rfloor-2\left\lfloor\frac{m}{p^k}\right\rfloor\right).
+\end{equation}
+Every summand is zero or one, since $p^k$ is odd. In particular $v_p(a_m)\ge-2\lfloor\log_p(4n+1)\rfloor$ for $m\le2n$.
+
+If $p^2>6n+3$ and $p\le2n+1$, only the first layer of \eqref{eq:oddM} and \eqref{eq:ap} can contribute negatively. As $t$ and $m+3/4$ are $p$-integral, \eqref{eq:truncate} implies
+\begin{equation}\label{eq:largep}
+ v_p(e_n)\le 2+2\bigl(\lfloor2n/p\rfloor\bmod2\bigr).
+\end{equation}
+If $p>2n+1$, the divisors $V_j(j-1)$ in the interpolation \eqref{eq:interp} are $p$-adic units: the nonzero integer or half-integer differences have numerators of absolute value at most $2n+1$. Matching values and derivatives thus gives $p$-integral $B_i,C_i$. Formula \eqref{eq:ap} for $m\le n$ gives $p$-integral $A_i$. All the operations in \eqref{eq:L} preserve integrality at such primes, so $v_p(e_n)=0$ for $p>2n+1$.
+
+\subsection{The prime two and small odd primes}
+Let $s_2(k)$ be the binary digit sum ($s_2(0)=0$), and $\ell=\lfloor\log_2(4n+1)\rfloor+1$. Legendre's formula $v_2(k!)=k-s_2(k)$ and $v_2((1/2)_k)=v_2((3/2)_k)=-k$ give
+\begin{equation}\label{eq:v2G}
+ v_2(G_j)=2j-1+s_2(2n+1-j)-s_2(2n).
+\end{equation}
+Hence $v_2(d_j)\ge4j-2-2\ell$. From
+\[
+ a_m=\frac{16^m}{(2m+1)^2\binom{2m}{m}^2}
+\]
+we obtain $v_2(a_m)=4m-2s_2(m)\ge4m-2\ell$ for $m\le2n$. Since $v_2(m+3/4)=-2$, truncating the convolution in \eqref{eq:truncate} gives $v_2([z^j]W_n)\ge4j-4-4\ell$. Evaluation at $t=1/16$ cancels the linear terms $4j$; thus $v_2(M_n(t))\ge-2-2\ell$ and $v_2(W_n(t))\ge-4-4\ell$. From the other two identities of \eqref{eq:truncate},
+\begin{equation}\label{eq:twoe}
+ v_2(e_n)\le4+4\ell.
+\end{equation}
+For every odd prime, \eqref{eq:oddM}, \eqref{eq:ap} and \eqref{eq:truncate} give
+\[
+ v_p(e_n)\le2\lfloor\log_p(2n)\rfloor+2\lfloor\log_p(4n+1)\rfloor
+ \le\frac{4\log(4n+1)}{\log p}.
+\]
+The sum of $v_p(e_n)\log p$ over small odd primes $p\le\sqrt{6n+3}$ is therefore at most $4\sqrt{6n+3}\log(4n+1)$. Both this bound and $(4+4\ell)\log2$ are $o(n)$.
+
+\subsection{The common denominator}
+\begin{proposition}\label{prop:den}
+The common denominator satisfies
+\begin{equation}\label{eq:denbound}
+ \limsup_{n\to\infty}\frac{\log e_n}{n}\le4+4\log2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $\tht(x)=\sum_{p\le x}\log p$ with $p$ ranging over primes. The preceding explicit bounds give
+\begin{align*}
+ \log e_n\le {}& (4+4\ell)\log2+4\sqrt{6n+3}\log(4n+1)\\
+ &+2\tht(2n+1)+2\sum_{\substack{p\le2n\\\lfloor2n/p\rfloor\ \mathrm{odd}}}\log p.
+\end{align*}
+Here including the small primes again in the last two terms only enlarges the bound. By the prime number theorem $\tht(x)\sim x$. For each fixed $R\ge0$, split the parity sum into the intervals $(2n/(2r+2),2n/(2r+1)]$ with $0\le r\le R$, leaving a nonnegative remainder at most $\tht(2n/(2R+3))$. Divide by $2n$, let $n$ tend to infinity, and then let $R$ tend to infinity. The alternating harmonic series yields
+\[
+ \sum_{\substack{p\le2n\\\lfloor2n/p\rfloor\ \mathrm{odd}}}\log p=2n\log2+o(n).
+\]
+Substitution proves \eqref{eq:denbound}.
+\end{proof}
+
+
+\medskip
+\noindent\textit{Remark (an elementary substitute for the prime number theorem).}
+The conclusion of Theorem~\ref{thm:main} also follows on replacing the prime
+number theorem by
+\[
+ \limsup_{x\to\infty}\frac{\psi(x)}x\le c_*:=\frac{90A}{77},\qquad
+ A=\frac{\log2}{2}+\frac{\log3}{3}+\frac{\log5}{5}-\frac{\log30}{30},
+\]
+where $\psi(x)=\sum_{p^k\le x}\log p$ ($k\ge1$).
+Here is a short elementary derivation. Put
+\[
+ E(x)=\log\lfloor x\rfloor!-\log\lfloor x/2\rfloor!
+ -\log\lfloor x/3\rfloor!-\log\lfloor x/5\rfloor!
+ +\log\lfloor x/30\rfloor!.
+\]
+The weight $w(u)=\lfloor u\rfloor-\lfloor u/2\rfloor-\lfloor u/3\rfloor
+-\lfloor u/5\rfloor+\lfloor u/30\rfloor$ is $30$-periodic and takes only
+values zero and one. On $[k,k+1)$, $0\le k<30$, it equals one precisely for
+$k\in\{1,2,3,4,5,7,8,9,11,13,14,17,19,23,29\}$.
+Expanding factorials into prime powers therefore gives
+\[
+ E(x)\le\psi(x)\le E(x)+\psi(x/6)-\psi(x/7)+\psi(x/10).
+\]
+Integral comparison for $\log N!$ gives $E(x)=Ax+O(\log(2x))$ as $x\to\infty$.
+Since $\psi(x/7)\ge\psi(x/10)$, the preceding inequality implies
+$\psi(x)\le E(x)+\psi(x/6)$.
+Iterating this weaker inequality and using $E(y)=O(y)$ for $y\ge1$ gives
+$\psi(x)=O(x)$.
+Thus $B=\limsup\psi(x)/x$ is finite; also $\liminf\psi(x)/x\ge A$.
+Taking upper limits in the displayed inequality yields
+$B\le A+B/6-A/7+B/10$, hence $B\le90A/77$.
+
+Every prime in the odd-band sum of the preceding proof divides
+$\binom{2n}{n}$, since its first Legendre layer is
+$\lfloor2n/p\rfloor-2\lfloor n/p\rfloor=1$ and all further layers are
+nonnegative. Thus that sum is at most
+$\log\binom{2n}{n}\le2n\log2$. Since $\tht\le\psi$, the same denominator
+estimate now gives $\limsup\log e_n/n\le4c_*+4\log2$.
+With the bounds $b^*,\phi^*$ in \eqref{eq:b} of Section~\ref{sec:decay}, the total exponent is
+\[
+ \eta_*=4c_*+4\log2+3\log(23/7)+6\log(33/49)-3\log16.
+\]
+Its negativity has the integer certificate
+\[
+ 77\eta_*=\log\frac{3^{570}5^{60}23^{231}11^{462}}{2^{448}7^{1155}}<0,
+ \qquad 3^{570}5^{60}23^{231}11^{462}<2^{448}7^{1155}.
+\]
+The last comparison is an exact integer inequality (the two sides have
+$1110$ and $1111$ decimal digits, respectively). Consequently the rest of
+the proof is unchanged; no prime number theorem is needed for this route.
+
+\section{An archimedean bound for the elimination coefficients}\label{sec:height}
+For $0\le j\le n$ define $a=j-1/4$ and the rational function
+\[
+ K_{i,j}(X)=\frac{N_i(X)}{\prod_{k=j}^{n-1}(X-k)^2\prod_{k=0}^{j}(X+1/2-k)^2}.
+\]
+Let $r_{i,j}$ be the sum of the residues of $K_{i,j}$ at the integer poles $X=j,\ldots,n-1$ and $r'_{i,j}$ the analogous sum for $XK_{i,j}$. The expansion $K_{i,j}=u/X+v/X^2+O(X^{-3})$ has $(u,v)=(0,1)$ for $i=0$ and $(1,-3n^2-5n+j-2)$ for $i=1$. Dividing the interpolation by $D_n$ and multiplying it by
+\[
+ \frac{\prod_{k=0}^{j-1}(X-k)^2}{\prod_{k=0}^j(X+1/2-k)^2}
+\]
+shows that terms indexed by $k\le j$ have only half-integer poles and expand as $c_{ik}/X+(b_{ik}+(j-1)c_{ik})/X^2+O(X^{-3})$. Terms indexed by $k>j$ have only integer poles. Comparing the sums of the finite residues of $K_{i,j}$ and $XK_{i,j}$ (equivalently the coefficients of $X^{-1}$ at infinity) gives
+\[
+ \sum_{k\le j}c_{ik}=u-r_{i,j},\qquad
+ \sum_{k\le j}b_{ik}=v-r'_{i,j}-(j-1)(u-r_{i,j}).
+\]
+With $I_{i,j}=r'_{i,j}-a r_{i,j}$ and $T_{i,j}=\sum_{k=0}^j(b_{ik}-3c_{ik}/4)$, this is
+\begin{equation}\label{eq:T}
+ T_{0,j}=1-I_{0,j},\qquad T_{1,j}=-3n^2-5n-7/4-I_{1,j}.
+\end{equation}
+Summation by parts gives $\beta_i(t)=(1-t)\sum_{j=0}^{n-1}T_{i,j}t^j+T_{i,n}t^n$.
+
+\begin{lemma}\label{lem:height}
+For $0<t=1/q<1$, put
+\begin{gather*}
+ f(x)=(3-x)\log(3-x)-3(1-x)\log(1-x)-2x\log x,\\
+ b_q=\max_{0\le x\le1}\bigl(f(x)-x\log q\bigr).
+\end{gather*}
+For every $n\ge1$,
+\begin{equation}\label{eq:height}
+ |\beta_0(t)|+|\beta_1(t)|\le (20n)^{306}\exp(nb_q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define the potential
+\[
+ \mathcal G(x,v)=\int_1^3\log|x+iv-u|\,du-2\int_0^1\log|x+iv-u|\,du.
+\]
+The integrals at $v=0$ are improper at any logarithmic singularity and $\mathcal G(x,0)=f(x)$. For $v>0$, direct integration of the derivative gives
+\[
+ \partial_v\mathcal G(x,v)=\arctan\frac{3-x}{v}-3\arctan\frac{1-x}{v}-2\arctan\frac{x}{v}<0
+ \quad(0\le x\le1).
+\]
+Indeed $3-x=3(1-x)+2x$ and $\arctan$ is subadditive on nonnegative arguments, strictly so for two positive arguments, by its decreasing derivative. Thus $\mathcal G(x,v)\le f(x)$ for all real $v$.
+
+For $j<n$, take the positively oriented rectangle with left side $\Re X=a=j-1/4$, right side $\Re X=10n$, and horizontal sides $\Im X=\pm10n$. It contains precisely the integer poles, not the half-integer poles. The following uniform bound on the left side will be used:
+\begin{equation}\label{eq:grid}
+ \left|\log|K_{0,j}(a+iy)|-n\mathcal G(j/n,y/n)\right|
+ \le300\log(20n)\quad (0\le j\le n,\ |y|\le10n).
+\end{equation}
+To prove it, put $\lambda(u)=\log(\sqrt{(u-j)^2+y^2}/n)$. The numerator sum samples the cells $[k,k+1]$ ($n\le k<3n$) at $k+5/4$; the denominator integer-root sum samples cells $j\le k<n$ at $k+1/4$, and its half-integer-root sum samples cells $0\le k<j$ at $k-1/4$, with the extra point $j-1/4$. The two denominator sums have weight two. The overall normalization contributes $-2\log n$.
+
+For cells with $|k-j|\le3$, the sample distance from $j$ is at least $1/4$; the distance in the plane, including $y$, is less than $20n$. The absolute sample logarithm is at most $2\log(20n)$. The integral of $|\lambda|$ over such a cell is at most $\log20+\log n+2\le2\log(20n)$, using $\int_{-1}^1-\log|u|\,du=2$ to bound the negative part. There are at most seven such cells in each group, for a total error at most $28\log(20n)$ per group. For $r=|k-j|\ge4$, the derivative of $\lambda$ on the interval joining cell and sample has absolute value at most $2/r$; the sample-cell distance is at most $5/4$. The error is at most $3/r$. Each $r\le3n$ occurs at most twice, so the far-cell error is at most $6(1+\log(3n))\le12\log(20n)$ in each group. Accounting for the weights $1,2,2$, the extra point (weight two), and the normalization bounds the total by $206\log(20n)$. This proves \eqref{eq:grid}, including empty cell groups at the endpoints $j=0,n$.
+
+On the other three sides, $|X|\ge10n$, the numerator roots have absolute value at most $3n$, and the denominator roots at most $n$. In particular,
+\[
+ |K_{0,j}(X)|\le (13/9)^{2n}(9n)^{-2}.
+\]
+This follows by using $(|X|+3n)/(|X|-n)\le13/9$. On the whole rectangle, $|K_{1,j}(X)|=|X-3n-1||K_{0,j}(X)|\le20n|K_{0,j}(X)|$. The three outer sides have total length at most $42n$, and $|X-a|\le16n$ there. Since $f$ is concave and $f(0)=3\log3$, $f(1)=2\log2$, we have $2\log(13/9)<\min f$.
+
+By the residue theorem, $I_{i,j}=(2\pi i)^{-1}\oint (X-a)K_{i,j}(X)\,dX$. On the left side, its contribution in absolute value is at most
+\[
+ \frac{20n\cdot10n\cdot20n}{2\pi}(20n)^{300}e^{nf(j/n)}
+\]
+for either $i$. The other sides contribute at most $20n\cdot672/(162\pi)\,(13/9)^{2n}$. From \eqref{eq:T} these bounds give $|T_{i,j}|\le(20n)^{304}e^{nf(j/n)}$; the same holds for $j=n$, where the integer residue sums are empty. To check the constant, the left-side prefactor is $4000n^3/(2\pi)$, the outer prefactor is less than $40n$, and the constant term in \eqref{eq:T} is bounded by $10n^2$; their sum is below $(20n)^4$ for $n\ge1$. Summation by parts, using $t^j e^{nf(j/n)}\le e^{nb_q}$, now gives \eqref{eq:height}, because $2(n+1)(20n)^{304}\le(20n)^{306}$.
+\end{proof}
+
+\section{Non-vanishing along powers of two}\label{sec:nonzero}
+\begin{proposition}\label{prop:nonzero}
+If $n=2^{r-1}$ with integer $r\ge3$, then
+\begin{equation}\label{eq:dyadic}
+ v_2(M_n(t))=-2,\qquad v_2(W_n(t))=-2r-2,
+ \qquad v_2\left(-\frac{U_n}{V_n^*}\right)=2-2r.
+\end{equation}
+In particular, $V_n^*\ne0$ on this subsequence, and $L_n$ vanishes there at most once.
+\end{proposition}
+\begin{proof}
+Put $N=2n=2^r$ and $\widetilde d_j=d_j16^{-j}$. Equation \eqref{eq:v2G} gives the exact formula
+\begin{equation}\label{eq:vd}
+ v_2(\widetilde d_j)=v_2\binom Nj-2+2s_2(N+1-j)-2s_2(N).
+\end{equation}
+Since $s_2(N)=1$, the valuations for $j=0,1,N$ are $0,r-2,-2$ respectively. For $1\le j<N$, the binomial coefficient is even: $\binom Nj=(N/j)\binom{N-1}{j-1}$ and $v_2(N/j)>0$. Also $s_2(N+1-j)\ge1$. Thus $v_2(\widetilde d_j)\ge-1$ for $1\le j<N$. The sum defining $M_n(t)$ has a unique term of minimum valuation, namely $j=N$, which proves $v_2(M_n(t))=-2$.
+
+Put $g_m=(m+3/4)a_m16^{-m}$; then $v_2(g_m)=-2-2s_2(m)$. By \eqref{eq:truncate}, $W_n(t)=-\sum_{j+m\le N}\widetilde d_jg_m$. The largest digit sum among $0\le m\le N$ is $r$, attained only at $m=N-1$. The term $(j,m)=(0,N-1)$ has valuation $-2r-2$. Every other term has strictly larger valuation, as follows:
+\begin{itemize}
+ \item $j=0$, $m\ne N-1$: the valuation is at least $-2r$.
+ \item $j=1$: $v_2(\widetilde d_1)=r-2\ge1$, so the valuation is at least $-2r-1$.
+ \item $2\le j<N$: $m\le N-2$, hence $s_2(m)\le r-1$ and the valuation is at least $-1-2-2(r-1)=-2r-1$.
+ \item $j=N$: only $m=0$ occurs, with valuation $-4>-2r-2$.
+\end{itemize}
+The non-archimedean valuation rule gives $v_2(W_n(t))=-2r-2$. Thus $v_2(W_n(t)/M_n(t))=-2r$, which is strictly smaller than $v_2(4)=2$. Since $V_n^*=15M_n(t)/4\ne0$,
+\[
+ -\frac{U_n}{V_n^*}=\frac4{15}\left(4-\frac{W_n(t)}{M_n(t)}\right)
+\]
+has valuation $2-2r$. The rationals $-U_n/V_n^*$ are pairwise distinct along the subsequence. If two of the corresponding $L_n$ were zero, both rationals would equal $S$, a contradiction.
+\end{proof}
+
+\section{Decay of the remainders and conclusion}\label{sec:decay}
+For $q>1$ and $x\ge3$, let
+\[
+ \Phi_q(x)=3(x-1)\log(x-1)-(x-3)\log(x-3)-2x\log x-x\log q.
+\]
+The error estimate can be proved without Stirling's formula. For integers $m\ge3n+1$, the function $u\mapsto\log(m-u)$ is decreasing. Its right and left endpoint sums give respectively
+\[
+ \log\frac{P_n(m)}{D_n(m)}
+ \le\int_n^{3n}\log(m-u)\,du-2\int_0^n\log(m-u)\,du.
+\]
+Consequently, on setting $x=m/n$,
+\begin{equation}\label{eq:Rboundpoint}
+ \frac{P_n(m)}{D_n(m)}q^{-m}\le\exp(n\Phi_q(m/n)).
+\end{equation}
+The additional factor for $N_1$ is nonnegative and at most $m$, and $0<a_m\le1$.
+
+At $q=16$, the concavity of $f(x)-x\log16$ follows from $f''(x)=-3/(1-x)-2/x+1/(3-x)<0$ in the interior. Its tangent at $x=1/8$ has slope $\log(343/368)<0$ and intercept $3\log(23/7)$. Thus
+\begin{equation}\label{eq:b}
+ \begin{gathered}
+ b_{16}\le 3\log(23/7)=:b^*,\\
+ \phi^*:=6\log(33/49)-3\log16.
+ \end{gathered}
+\end{equation}
+On $x>3$, $\Phi_{16}''(x)=-6/(x(x-1)(x-3))<0$, and its tangent at $49/16$ has slope $\log\rho$, where $\rho=35937/38416<1$. The tangent evaluated at $x=3$ is $\phi^*$ as defined in \eqref{eq:b}. Hence $\Phi_{16}(x)\le\phi^*+(x-3)\log\rho$. Applying \eqref{eq:Rboundpoint} to \eqref{eq:R}, for each $i=0,1$,
+\begin{equation}\label{eq:explicitR}
+ 0<R_i(t)\le e^{n\phi^*}\sum_{k\ge1}(3n+k)\rho^k
+ = e^{n\phi^*}\left(\frac{3n\rho}{1-\rho}+\frac{\rho}{(1-\rho)^2}\right).
+\end{equation}
+In particular, this explicit bound requires no limiting saddle-point estimate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:L}, Lemma~\ref{lem:height} and \eqref{eq:explicitR}, the absolute value of $L_n$ is at most a polynomial in $n$ times $\exp(n(b^*+\phi^*))$. Proposition~\ref{prop:den} therefore gives
+\[
+ \limsup_{n\to\infty}\frac{\log|e_nL_n|}{n}
+ \le4+4\log2+b^*+\phi^*.
+\]
+For zero forms interpret the logarithm as $-\infty$. The right side is strictly negative by the following rational certificate:
+\begin{align*}
+ \exp(4+4\log2+b^*+\phi^*)&=\frac{e^4}{256}\left(\frac{23}{7}\right)^3\left(\frac{33}{49}\right)^6\\
+ &<\frac{55}{256}\left(\frac{23}{7}\right)^3\left(\frac{33}{49}\right)^6\\
+ &=\frac{864230992835265}{1215375746545408}<1.
+\end{align*}
+Here $e<68/25$ follows from the exponential series through $1/6!$ and the geometric bound $\sum_{k\ge7}1/k!\le (1/7!)/(1-1/8)$; also $(68/25)^4<55$.
+
+Hence $|e_nL_n|\to0$. Proposition~\ref{prop:nonzero} ensures that all but at most one term with $n=2^{r-1}$, $r\ge3$, is nonzero. If $S=P/Q$ were rational with integers $P$ and $Q>0$, then $Qe_nL_n$ would be a nonzero integer on this subsequence, except possibly at one index, but its absolute value would tend to zero. This is impossible.
+\end{proof}
+
+\clearpage
+\section*{Statement on the use of AI}
+AI systems conducted the research, wrote the manuscript, and carried out
+the Lean formalization. The human participant provided overall
+supervision and instructions only. GPT (OpenAI) developed proofs, wrote
+the manuscript, implemented the initial Lean development, and performed
+the independent rebuild, strict audit, and external-kernel recheck of
+the integrated development. Gemini 4 Neon (Google) performed exact computations,
+literature work, independent review and audits, and implemented and
+integrated the later Lean stages. Claude Opus 5.5 (Anthropic) coordinated
+the project, reviewed the proofs, carried out independent recomputations,
+and confirmed the final formalization from the independent verification
+records. GPT and Gemini ran the Lean builds and checks.
+No human expert has reviewed the mathematics or the formalization.
+
+The GPT revision and final-reader review were prepared by GPT-6
+(OpenAI), with no more specific version identifier available. The
+Gemini model designation was supplied by the human supervisor. Model
+identifiers for the earlier GPT runs are unavailable.
+
+In the Stage B manuscript review, GPT reread v2 using the same system,
+Gemini independently reviewed v2, and Claude independently reviewed v1
+in full and checked the v1--v2 differences. None reported a mathematical
+error. The completed formalization and its verification scope are
+reported in Section~\ref{sec:formal}.
+
+\clearpage
+\section{Formal verification}\label{sec:formal}
+\begingroup
+\raggedright
+Theorem~\ref{thm:main} has been formalized with the following pinned
+toolchain and library revisions:
+\begin{lstlisting}[style=verificationcode]
+Lean 4.36.0  611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib     fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+\end{lstlisting}
+The statement in \texttt{CentralBinomialLean/Main.lean} is reproduced verbatim:
+\begin{lstlisting}[style=verificationcode,style=leanunicode]
+theorem irrational_sum_inv_centralBinom_sq :
+    Irrational (∑' m : ℕ, ((Nat.centralBinom m : ℝ) ^ 2)⁻¹) := by
+\end{lstlisting}
+Mathlib defines \texttt{Nat.centralBinom m} as the central binomial
+coefficient $\binom{2m}{m}$, as recorded by
+\texttt{Nat.centralBinom\_eq\_two\_mul\_choose}. The summand casts this
+integer to $\R$, squares it, and takes its inverse. The sum ranges over
+all natural numbers, including $m=0$. The declaration
+\texttt{target\_summable} establishes convergence, so the sum agrees
+with the ordinary infinite series defining $S$ in
+Theorem~\ref{thm:main}.
+
+The modules in the namespace \texttt{CentralBinomial} follow the proof
+through \texttt{Defs}, \texttt{Construction}, \texttt{Minor},
+\texttt{Arith}, \texttt{Chebyshev}, \texttt{Height}, \texttt{Nonzero},
+and \texttt{Remainder}. The supporting modules are
+\texttt{BasicAlgebra}, \texttt{Interpolation},
+\texttt{CoefficientIdentities}, \texttt{FormalRemainder},
+\texttt{MinorNormalization}, \texttt{MinorWeights},
+\texttt{ValuationSums}, \texttt{ArithValuation}, and
+\texttt{ArithOdd}. The module \texttt{Main} combines the results and
+declares the theorem above at the top level. Table~\ref{tab:lean-map}
+gives the correspondence with the main proof. Declaration names in the
+table are relative to \texttt{CentralBinomial}, except for the main
+theorem. Module names give the file stem under
+\texttt{CentralBinomialLean/}.
+
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.46\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}@{}}
+\caption{Correspondence between the paper and Lean declarations.}\label{tab:lean-map}\\
+\hline
+\textbf{Paper} & \textbf{Lean declaration} & \textbf{Module:line}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Paper (continued)} & \textbf{Lean declaration} & \textbf{Module:line}\\
+\hline
+\endhead
+\hline
+\endfoot
+Theorem~\ref{thm:main}, irrationality of $S$ & \texttt{\detokenize{irrational_sum_inv_centralBinom_sq}} & \texttt{Main}:5 \\[2pt]
+Section~1, convergence of $S$ & \texttt{\detokenize{target_summable}} & \texttt{Remainder}:784 \\[2pt]
+\eqref{eq:interp}, existence and uniqueness & \texttt{\detokenize{interpolation_exists_unique}} & \texttt{Construction}:14 \\[2pt]
+\eqref{eq:interp}, interpolation identity & \texttt{\detokenize{interpolation_identity}} & \texttt{Construction}:18 \\[2pt]
+\eqref{eq:R}, remainder coefficients & \texttt{\detokenize{remainder_coeff}} & \texttt{Construction}:53 \\[2pt]
+\eqref{eq:R}, remainder series at $t$ & \texttt{\detokenize{remainder_series}} & \texttt{Construction}:107 \\[2pt]
+Section~\ref{sec:construction}, $(\theta H)(t)$ & \texttt{\detokenize{H_relation_at_t}} & \texttt{Construction}:226 \\[2pt]
+\eqref{eq:L}, $H(t)$ elimination & \texttt{\detokenize{elimination}} & \texttt{Construction}:245 \\[2pt]
+\eqref{eq:MW}, degree of $M_n$ & \texttt{\detokenize{minor_degree}} & \texttt{Minor}:60 \\[2pt]
+Proposition~\ref{thm:minor}, \eqref{eq:d} & \texttt{\detokenize{minor_closed}} & \texttt{Minor}:147 \\[2pt]
+Lemma~\ref{lem:truncate}, $W_n$ in \eqref{eq:truncate} & \texttt{\detokenize{W_truncation}} & \texttt{Minor}:173 \\[2pt]
+Lemma~\ref{lem:truncate}, $U_n,V_n^*$ in \eqref{eq:truncate} & \texttt{\detokenize{U_Vstar_identity}} & \texttt{Minor}:225 \\[2pt]
+\eqref{eq:oddM}, odd-prime coefficient bound & \texttt{\detokenize{odd_coeff_valuation}} & \texttt{ArithOdd}:168 \\[2pt]
+\eqref{eq:largep}, large odd primes & \texttt{\detokenize{large_prime_denominator}} & \texttt{ArithOdd}:325 \\[2pt]
+Section~5.1, prime support of $e_n$ & \texttt{\detokenize{denominator_prime_support}} & \texttt{ArithOdd}:369 \\[2pt]
+\eqref{eq:twoe}, the prime two & \texttt{\detokenize{two_denominator}} & \texttt{Arith}:12 \\[2pt]
+Section~5.2, small odd primes & \texttt{\detokenize{small_odd_denominator}} & \texttt{ArithOdd}:303 \\[2pt]
+Section~5.3, explicit bound for $\log e_n$ & \texttt{\detokenize{denominator_log_bound}} & \texttt{Arith}:53 \\[2pt]
+Sections~2 and 5, clearing denominators & \texttt{\detokenize{integral_linear_form}} & \texttt{Arith}:184 \\[2pt]
+Chebyshev remark, weight period & \texttt{\detokenize{weight_periodic}} & \texttt{Chebyshev}:47 \\[2pt]
+Chebyshev remark, weight bounds & \texttt{\detokenize{weight_bounds}} & \texttt{Chebyshev}:55 \\[2pt]
+Chebyshev remark, recurrence & \texttt{\detokenize{psi_recurrence}} & \texttt{Chebyshev}:195 \\[2pt]
+Chebyshev remark, factorial asymptotic & \texttt{\detokenize{E_asymptotic}} & \texttt{Chebyshev}:359 \\[2pt]
+Chebyshev remark, upper bound for $\psi$ & \texttt{\detokenize{psi_upper}} & \texttt{Chebyshev}:405 \\[2pt]
+Chebyshev remark, odd bands & \texttt{\detokenize{odd_band_bound}} & \texttt{Chebyshev}:565 \\[2pt]
+Chebyshev remark, denominator bound & \texttt{\detokenize{denominator_upper}} & \texttt{Chebyshev}:600 \\[2pt]
+Chebyshev remark, integer certificate & \texttt{\detokenize{exponent_integer_certificate}} & \texttt{Chebyshev}:731 \\[2pt]
+Chebyshev remark, negative exponent & \texttt{\detokenize{eta_negative}} & \texttt{Chebyshev}:752 \\[2pt]
+\eqref{eq:T}, real-integral counterpart & \texttt{\detokenize{partial_beta_real_integral}} & \texttt{Height}:1089 \\[2pt]
+Section~6, real-integral tail & \texttt{\detokenize{real_integral_tail}} & \texttt{Height}:1803 \\[2pt]
+Lemma~\ref{lem:height}, \eqref{eq:height} & \texttt{\detokenize{beta_height}} & \texttt{Height}:3038 \\[2pt]
+\eqref{eq:b}, bound on $b_{16}$ & \texttt{\detokenize{b16_bound}} & \texttt{Height}:116 \\[2pt]
+Proposition~\ref{prop:nonzero}, \eqref{eq:dyadic} & \texttt{\detokenize{dyadic_valuations}} & \texttt{Nonzero}:403 \\[2pt]
+Proposition~\ref{prop:nonzero}, distinct values & \texttt{\detokenize{dyadic_distinct}} & \texttt{Nonzero}:415 \\[2pt]
+Proposition~\ref{prop:nonzero}, at most one zero & \texttt{\detokenize{dyadic_zero_unique}} & \texttt{Nonzero}:424 \\[2pt]
+\eqref{eq:Rboundpoint}, pointwise bound & \texttt{\detokenize{pointwise_remainder}} & \texttt{Remainder}:93 \\[2pt]
+\eqref{eq:b}, bound on $\Phi_{16}$ & \texttt{\detokenize{phi_tangent}} & \texttt{Remainder}:267 \\[2pt]
+\eqref{eq:explicitR}, explicit bound & \texttt{\detokenize{explicit_remainder}} & \texttt{Remainder}:431 \\[2pt]
+Section~\ref{sec:decay}, $|e_n L_n|\to 0$ & \texttt{\detokenize{integer_forms_decay}} & \texttt{Remainder}:642 \\[2pt]
+\end{longtable}
+\endgroup
+
+The formal proof uses the elementary Chebyshev estimate in the remark
+following Proposition~\ref{prop:den}, and the real-integral argument for
+the height estimate. The prime number theorem argument for
+Proposition~\ref{prop:den}, the hypergeometric representation of $S$,
+the related-work comparison in Section~\ref{sec:dhk}, the remaining
+expository remarks, and the appendix's finite numerical checks are
+outside the scope of the formal verification.
+
+The Lean kernel checked the build. The strict audit recorded precisely
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}
+as the axioms of the main theorem. The theorem and its transitive
+dependencies were exported with \texttt{leanexport} 3.1.0, the
+command supplied by Lean 4.36.0. The NDJSON header records the
+exporter name \texttt{lean4export} and format version 3.1.0.
+The export was rechecked with the independent checker \texttt{nanoda}
+0.4.17, configured to permit only those three axioms. The executable
+\texttt{nanoda\_bin} came from the macOS AArch64 toolchain archive of the
+\href{https://github.com/leanprover/lean4/releases/tag/v4.36.0}{Lean v4.36.0 release}.
+The M4 archive, theorem export, and checker binary are identified by
+the following SHA-256 digests:
+\begin{lstlisting}[style=verificationcode]
+M4 archive
+64b2068e8c9ee98e8b1369c3549ec955c018ddb91abc58ec74c133f568f2bd56
+Theorem export
+f743c9a135191dcd90082d822a4ea868669e98a7ec0e7117667bc9bd298095a6
+nanoda_bin (macOS AArch64)
+85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c
+\end{lstlisting}
+
+\subsection*{Reproduction}
+From the directory containing the public Lean archive, verify its digest
+against the value below and build
+with the pinned toolchain and manifest. An Elan installation on the
+executable search path selects the version in \texttt{lean-toolchain}.
+\begin{lstlisting}[style=verificationcode]
+shasum -a 256 CentralBinomialLean_github_release_20261206.zip
+mkdir m4-replay
+unzip -q \
+  CentralBinomialLean_github_release_20261206.zip -d m4-replay
+cd m4-replay
+cat lean-toolchain
+lean --version
+lake exe cache get
+lake build
+python3 scripts/audit.py --strict \
+  --output-dir reports/m4-repro
+\end{lstlisting}
+The audit writes \texttt{audit.json} and \texttt{axioms.log} under
+\texttt{reports/m4-repro}. It should report zero \texttt{sorry} placeholders
+and the three axioms listed above.
+
+\noindent\begin{minipage}{\linewidth}
+With \texttt{leanexport} 3.1.0 and \texttt{nanoda\_bin} 0.4.17 on the
+executable search path, produce and check the theorem export:
+\begin{lstlisting}[style=verificationcode]
+mkdir -p reports/m4
+lake env leanexport CentralBinomialLean.Main -- \
+  irrational_sum_inv_centralBinom_sq > reports/m4/main.export.ndjson
+shasum -a 256 reports/m4/main.export.ndjson
+cat > reports/m4/nanoda-config.json <<'JSON'
+{
+  "export_file_path": "reports/m4/main.export.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "unsafe_permit_all_axioms": false,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["irrational_sum_inv_centralBinom_sq"],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}
+JSON
+NANODA_BIN="$(command -v nanoda_bin)" bash scripts/recheck_m4.sh
+\end{lstlisting}
+
+The final command should exit with status zero and report
+\texttt{Checked 47314 declarations with no errors}.
+\end{minipage}\par
+
+\subsection*{Data and code availability}
+The Lean sources and verification records are available online.\par
+\noindent{\footnotesize\url{https://github.com/tyenopa/squared-central-binomial-irrationality}\par}
+The SHA-256 digest of the public Lean archive is
+\begin{lstlisting}[style=verificationcode]
+76f60f9ccb57a336995952b66737442d04e27ad54fe46b7be7d2aa16cba3129c
+\end{lstlisting}
+\par\endgroup
+
+\clearpage
+\appendix
+\section{Finite numerical checks (not used in the proof)}
+The following exact rational computations from \eqref{eq:d} and \eqref{eq:truncate} illustrate Proposition~\ref{prop:nonzero}. They are not premises of any general assertion in the paper.
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+ $r$ & $n$ & $v_2(M_n(t))$ & $v_2(W_n(t))$ & $v_2(-U_n/V_n^*)$\\ \hline
+ 3&4&$-2$&$-8$&$-4$\\
+ 4&8&$-2$&$-10$&$-6$\\
+ 5&16&$-2$&$-12$&$-8$\\
+ 6&32&$-2$&$-14$&$-10$\\
+ 7&64&$-2$&$-16$&$-12$\\
+ 8&128&$-2$&$-18$&$-14$\\
+ 9&256&$-2$&$-20$&$-16$\\ \hline
+\end{tabular}
+\end{center}
+The earlier sign-asymptotic approach to non-vanishing is not used here and has been omitted. The entire proof above is independent of finite numerical checks.
+
+\begin{thebibliography}{9}
+\bibitem{DHK22} S. David, N. Hirata-Kohno and M. Kawashima,
+\emph{Generalized hypergeometric $G$-functions take linear independent values}, preprint (2022), \href{https://arxiv.org/abs/2203.00207}{arXiv:2203.00207}.
+\bibitem{DHK26} S. David, N. Hirata-Kohno and M. Kawashima,
+\emph{Linear independence of values of hypergeometric functions and arithmetic Gevrey series}, Acta Arith. (2026), \href{https://doi.org/10.4064/aa251128-5-7}{doi:10.4064/aa251128-5-7}; \href{https://arxiv.org/abs/2511.06534}{arXiv:2511.06534}.
+\bibitem{Lehmer} D. H. Lehmer,
+\emph{Interesting series involving the central binomial coefficient},
+Amer. Math. Monthly \textbf{92} (1985), no.~7, 449--457.
+\bibitem{Nesterenko} Yu. V. Nesterenko,
+\emph{Hermite--Pad\'e approximants of generalized hypergeometric functions}, Russian Acad. Sci. Sb. Math. \textbf{83} (1995), 189--219; Russian original: Mat. Sb. \textbf{185} (1994), no.~10, 39--72. \href{https://www.mathnet.ru/eng/sm932}{Math-Net.Ru: sm932}.
+\bibitem{Simsek} Y. Simsek,
+\emph{Generating functions for series involving higher powers of inverse binomial coefficients and their applications}, Math. Methods Appl. Sci. \textbf{46} (2023), no.~12, 12591--12617, \href{https://doi.org/10.1002/mma.9199}{doi:10.1002/mma.9199}; preprint \href{https://doi.org/10.22541/au.167570512.25272894/v1}{doi:10.22541/au.167570512.25272894/v1}.
+\end{thebibliography}
+\end{document}
